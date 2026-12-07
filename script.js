@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-   
+    // 2. Diccionario de Rutas Abreviadas -> Nombre Completo
     const rutasCompletas = {
         "EXP-1": "Expreso 1 del Metropolitano (Estación Naranjal - Estación Matellini)",
         "REG-B": "Servicio Regular B del Metropolitano (Av. Alfonso Ugarte - Vía Expresa)",
@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ]
     };
 
-   
+    // 3. Control estricto de ubicación (Solo se activa si el usuario hace clic)
     const btnGetLocation = document.getElementById('btn-get-location');
     const locationIndicator = document.getElementById('location-indicator');
     const locationText = document.getElementById('location-text');
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         );
     });
 
-
+    // 4. Manejo del formulario y cálculo de rutas
     const routeForm = document.getElementById('route-form');
     const resultsContainer = document.getElementById('results-container');
     const routesList = document.getElementById('routes-list');
@@ -213,14 +213,14 @@ document.addEventListener('DOMContentLoaded', () => {
     routeForm.addEventListener('submit', (e) => {
         e.preventDefault();
 
-      
+        // Verificación obligatoria: Si no activó ubicación ni escribió origen, pedir ubicación
         if (!ubicacionActiva && originInput.value.trim() === "") {
             alert("Por favor, activa tu ubicación o escribe tu punto de partida antes de buscar una ruta.");
             btnGetLocation.focus();
             return;
         }
 
-        
+        // Si escribió un origen manual pero nunca activó el GPS, le recordamos amablemente si desea activarlo
         if (!ubicacionActiva && originInput.value.trim() !== "Mi ubicación actual (GPS)") {
             const deseaActivar = confirm("Para darte tiempos más exactos desde donde estás parado, ¿deseas activar tu ubicación GPS ahora? (Cancelar para usar el texto que escribiste)");
             if (deseaActivar) {
@@ -233,15 +233,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const modoSeleccionado = document.getElementById('transport-mode').value;
 
         let opciones = rutasPorDestino[destino] || [];
-        
+
+        // Filtrar o resaltar según el medio de transporte elegido
         if (modoSeleccionado !== "todos") {
             opciones = opciones.map(ruta => {
                 if (ruta.modo === modoSeleccionado) {
-                    return { ...ruta, tipo: "optima" }; 
+                    return { ...ruta, tipo: "optima" }; // Resalta la elección del usuario
                 }
                 return { ...ruta, tipo: "alternativa" };
             });
-            
+            // Ordenar para que el medio elegido aparezca primero
             opciones.sort((a, b) => (a.modo === modoSeleccionado ? -1 : 1));
         }
 
@@ -276,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
         resultsContainer.scrollIntoView({ behavior: 'smooth' });
     }
 
-    
+    // 5. Lógica del Modal (Para términos técnicos y siglas de rutas)
     const modal = document.getElementById('info-modal');
     const modalTitle = document.getElementById('modal-title');
     const modalDescription = document.getElementById('modal-description');
@@ -298,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    
+    // Eventos para botones de términos técnicos
     document.querySelectorAll('.tech-term').forEach(btn => {
         btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-term');
@@ -309,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    
+    // Delegación de eventos para las rutas abreviadas (tanto en resultados como en el ejemplo)
     document.body.addEventListener('click', (e) => {
         if (e.target.classList.contains('route-abbr') || e.target.classList.contains('abbr-demo')) {
             const sigla = e.target.getAttribute('data-abbr') || "EXP-1";

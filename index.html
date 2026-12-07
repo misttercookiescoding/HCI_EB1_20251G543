@@ -10,7 +10,7 @@
 
 <body>
 
-
+    <!-- Encabezado Principal -->
     <header class="header">
         <div class="container header-content">
             <div class="logo-area">
@@ -25,14 +25,14 @@
         </div>
     </header>
 
-
+    <!-- Sección Principal: Planificador de Rutas -->
     <main class="container">
         <section id="planificador" class="card planner-card">
             <h2>¿A dónde vamos hoy?</h2>
             <p class="subtitle">Selecciona tu destino y elige cómo prefieres viajar. Haz clic en los términos subrayados
                 para conocer su significado.</p>
 
-
+            <!-- Control de Ubicación Manual (Nunca se activa solo) -->
             <div class="location-box">
                 <div class="location-status">
                     <span id="location-indicator" class="badge-warning">Ubicación desactivada</span>
@@ -42,7 +42,7 @@
                 <button type="button" id="btn-get-location" class="btn-secondary">Activar mi ubicación</button>
             </div>
 
-
+            <!-- Formulario de Ruta -->
             <form id="route-form" class="route-form">
                 <div class="form-group">
                     <label for="origin">Punto de partida:</label>
@@ -76,18 +76,18 @@
                 <button type="submit" class="btn-primary">Calcular Ruta Óptima</button>
             </form>
 
-
+            <!-- Resultados de Rutas (Oculto inicialmente) -->
             <div id="results-container" class="results-container hidden">
                 <h3>Opciones de Viaje Recomendadas</h3>
                 <p class="helper-text">Tip: Haz clic en las siglas de las rutas (ej. <span
                         class="abbr-demo">EXP-1</span>) para ver su nombre completo.</p>
                 <div id="routes-list" class="routes-grid">
-
+                    <!-- Se llena dinámicamente con JavaScript -->
                 </div>
             </div>
         </section>
 
-
+        <!-- Sección de Horarios Claros -->
         <section id="horarios" class="card schedule-card">
             <h2>Horarios de Operación del Transporte</h2>
             <p class="subtitle">Consulta los horarios regulares para planificar tu viaje sin contratiempos.</p>
@@ -138,7 +138,7 @@
             </div>
         </section>
 
-
+        <!-- Sección de Términos Técnicos Interactivos -->
         <section id="glosario" class="card glossary-card">
             <h2>Diccionario Urbano Fácil</h2>
             <p class="subtitle">¿No entiendes alguna palabra? Haz clic sobre cualquier término para leer una explicación
@@ -155,7 +155,7 @@
         </section>
     </main>
 
-
+    <!-- Ventana Modal para Explicaciones y Nombres Completos -->
     <div id="info-modal" class="modal hidden" role="dialog" aria-modal="true">
         <div class="modal-content">
             <span id="close-modal" class="close-btn">&times;</span>
@@ -164,7 +164,7 @@
         </div>
     </div>
 
-
+    <!-- Pie de página -->
     <footer class="footer">
         <div class="container">
             <p>&copy; 2026 Ciudad en Movimiento - Perú. Promoviendo la movilidad accesible, segura y eficiente.</p>
