@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudad en Movimiento - Movilidad Urbana en Perú</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo-area">
+                <h1>Ciudad en Movimiento</h1>
+                <p>Muévete por Perú de forma segura, rápida y sostenible</p>
+            </div>
+            <nav class="nav-links">
+                <a href="#planificador">Planificar Ruta</a>
+                <a href="#horarios">Horarios</a>
+                <a href="#glosario">Guía Rápida</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section id="planificador" class="card planner-card">
+            <h2>¿A dónde vamos hoy?</h2>
+            <p class="subtitle">Selecciona tu destino y elige cómo prefieres viajar. Haz clic en los términos subrayados
+                para conocer su significado.</p>
+
+
+            <div class="location-box">
+                <div class="location-status">
+                    <span id="location-indicator" class="badge-warning">Ubicación desactivada</span>
+                    <p id="location-text">Por tu privacidad, debes activar tu ubicación manualmente o ingresar un punto
+                        de partida.</p>
+                </div>
+                <button type="button" id="btn-get-location" class="btn-secondary">Activar mi ubicación</button>
+            </div>
+
+
+            <form id="route-form" class="route-form">
+                <div class="form-group">
+                    <label for="origin">Punto de partida:</label>
+                    <input type="text" id="origin" placeholder="Ej. Estación Naranjal, Miraflores, o usa tu ubicación"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">Destino:</label>
+                    <select id="destination" required>
+                        <option value="">-- Selecciona un destino frecuente --</option>
+                        <option value="centro">Centro Histórico de Lima (Plaza San Martín)</option>
+                        <option value="miraflores">Parque Kennedy (Miraflores)</option>
+                        <option value="sanisidro">Centro Financiero (San Isidro)</option>
+                        <option value="barranco">Puente de los Suspiros (Barranco)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transport-mode">Medio de transporte preferido:</label>
+                    <select id="transport-mode" required>
+                        <option value="todos">Comparar todos los medios</option>
+                        <option value="metropolitano">Metropolitano (Bus Rápido)</option>
+                        <option value="corredores">Corredores Complementarios</option>
+                        <option value="bicicleta">Bicicleta Pública / Ciclovía</option>
+                        <option value="vecinal">Transporte Vecinal / Alimentador</option>
+                        <option value="peatonal">Ruta Peatonal Segura</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Calcular Ruta Óptima</button>
+            </form>
+
+
+            <div id="results-container" class="results-container hidden">
+                <h3>Opciones de Viaje Recomendadas</h3>
+                <p class="helper-text">Tip: Haz clic en las siglas de las rutas (ej. <span
+                        class="abbr-demo">EXP-1</span>) para ver su nombre completo.</p>
+                <div id="routes-list" class="routes-grid">
+
+                </div>
+            </div>
+        </section>
+
+
+        <section id="horarios" class="card schedule-card">
+            <h2>Horarios de Operación del Transporte</h2>
+            <p class="subtitle">Consulta los horarios regulares para planificar tu viaje sin contratiempos.</p>
+
+            <div class="table-responsive">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Servicio / Medio</th>
+                            <th>Lunes a Sábado</th>
+                            <th>Domingos y Feriados</th>
+                            <th>Frecuencia Estimada</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Metropolitano (Troncales)</strong></td>
+                            <td>05:00 a.m. - 11:00 p.m.</td>
+                            <td>05:00 a.m. - 10:00 p.m.</td>
+                            <td>Cada 3 a 5 min</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Corredores Complementarios</strong></td>
+                            <td>05:00 a.m. - 11:00 p.m.</td>
+                            <td>05:30 a.m. - 10:30 p.m.</td>
+                            <td>Cada 5 a 8 min</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bicicletas Públicas (Estaciones)</strong></td>
+                            <td>06:00 a.m. - 10:00 p.m.</td>
+                            <td>06:00 a.m. - 10:00 p.m.</td>
+                            <td>Disponible 24/7 por App</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Transporte Vecinal / Alimentadores</strong></td>
+                            <td>05:00 a.m. - 11:30 p.m.</td>
+                            <td>06:00 a.m. - 10:00 p.m.</td>
+                            <td>Cada 10 a 15 min</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rutas Peatonales Seguras</strong></td>
+                            <td>24 horas (Iluminación nocturna)</td>
+                            <td>24 horas</td>
+                            <td>Libre tránsito</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section id="glosario" class="card glossary-card">
+            <h2>Diccionario Urbano Fácil</h2>
+            <p class="subtitle">¿No entiendes alguna palabra? Haz clic sobre cualquier término para leer una explicación
+                sencilla.</p>
+
+            <div class="terms-container">
+                <button type="button" class="tech-term" data-term="Troncal">Ruta Troncal</button>
+                <button type="button" class="tech-term" data-term="Alimentador">Bus Alimentador</button>
+                <button type="button" class="tech-term" data-term="Intermodalidad">Intermodalidad</button>
+                <button type="button" class="tech-term" data-term="CicloviaSegregada">Ciclovía Segregada</button>
+                <button type="button" class="tech-term" data-term="HoraPunta">Hora Punta</button>
+                <button type="button" class="tech-term" data-term="TarjetaIntegrada">Tarjeta Integrada</button>
+            </div>
+        </section>
+    </main>
+
+
+    <div id="info-modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h3 id="modal-title">Título</h3>
+            <p id="modal-description">Descripción detallada.</p>
+        </div>
+    </div>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Ciudad en Movimiento - Perú. Promoviendo la movilidad accesible, segura y eficiente.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

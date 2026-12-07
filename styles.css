@@ -1,0 +1,400 @@
+/* Variables de Color: Regla 60% Celeste Oscuro, 30% Blanco Hueso, 10% Morado Muy Oscuro */
+:root {
+    --celeste-oscuro: #468A9E;
+    /* 60% - Color dominante de fondo y atmósfera */
+    --celeste-medio: #387385;
+    /* Tono de apoyo para bordes/sombras */
+    --blanco-hueso: #F8F6F0;
+    /* 30% - Superficies de lectura y tarjetas */
+    --morado-oscuro: #220E36;
+    /* 10% - Acentos, botones principales y encabezados */
+    --morado-hover: #361854;
+    --texto-principal: #1E1E24;
+    --texto-suave: #4A4A55;
+    --verde-seguro: #2E7D32;
+    --alerta-bg: #FFF3CD;
+    --alerta-texto: #856404;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--celeste-oscuro);
+    /* 60% Celeste oscuro */
+    color: var(--texto-principal);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Encabezado (10% Morado muy oscuro) */
+.header {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco-hueso);
+    padding: 1.5rem 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+.header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.nav-links a {
+    color: var(--blanco-hueso);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 600;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.nav-links a:hover {
+    border-bottom-color: var(--celeste-oscuro);
+}
+
+/* Tarjetas principales (30% Blanco Hueso) */
+.card {
+    background-color: var(--blanco-hueso);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+    color: var(--morado-oscuro);
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    color: var(--texto-suave);
+    margin-bottom: 1.5rem;
+    font-size: 0.98rem;
+}
+
+/* Caja de ubicación manual */
+.location-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #EFECE4;
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--morado-oscuro);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.badge-warning {
+    display: inline-block;
+    background-color: var(--alerta-bg);
+    color: var(--alerta-texto);
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.3rem;
+}
+
+.badge-active {
+    display: inline-block;
+    background-color: #D4EDDA;
+    color: var(--verde-seguro);
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.3rem;
+}
+
+/* Formulario */
+.route-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--morado-oscuro);
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.75rem;
+    border: 2px solid #D5D0C5;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    font-size: 1rem;
+    color: var(--texto-principal);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--celeste-oscuro);
+}
+
+/* Botones */
+.btn-primary {
+    background-color: var(--morado-oscuro);
+    /* 10% Morado muy oscuro */
+    color: var(--blanco-hueso);
+    border: none;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-primary:hover {
+    background-color: var(--morado-hover);
+}
+
+.btn-secondary {
+    background-color: var(--celeste-oscuro);
+    color: var(--blanco-hueso);
+    border: none;
+    padding: 0.65rem 1.2rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--celeste-medio);
+}
+
+/* Resultados de Rutas */
+.results-container {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid #E2DDD2;
+}
+
+.helper-text {
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+    margin-bottom: 1rem;
+}
+
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+}
+
+.route-item {
+    background-color: #FFFFFF;
+    border: 2px solid #E2DDD2;
+    border-radius: 10px;
+    padding: 1.2rem;
+    position: relative;
+}
+
+.route-item.optimal {
+    border-color: var(--morado-oscuro);
+    background-color: #FCFBF8;
+}
+
+.route-tag {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 0.6rem;
+}
+
+.tag-optimal {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco-hueso);
+}
+
+.tag-alternative {
+    background-color: var(--celeste-oscuro);
+    color: var(--blanco-hueso);
+}
+
+.route-abbr,
+.abbr-demo {
+    display: inline-block;
+    background-color: #EFECE4;
+    color: var(--morado-oscuro);
+    font-weight: bold;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    border-bottom: 2px dashed var(--morado-oscuro);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.route-abbr:hover {
+    background-color: #E0D9CA;
+}
+
+.route-time {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--morado-oscuro);
+    margin: 0.6rem 0;
+}
+
+.route-details {
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+    margin-bottom: 0.8rem;
+}
+
+.route-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--celeste-medio);
+    border-top: 1px solid #EEE;
+    padding-top: 0.6rem;
+}
+
+/* Tabla de Horarios */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.schedule-table th {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco-hueso);
+    text-align: left;
+    padding: 1rem;
+}
+
+.schedule-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #E5E0D5;
+}
+
+.schedule-table tr:nth-child(even) {
+    background-color: #FAF8F3;
+}
+
+/* Glosario de Términos Técnicos */
+.terms-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.tech-term {
+    background-color: #FFFFFF;
+    color: var(--morado-oscuro);
+    border: 2px solid var(--celeste-oscuro);
+    padding: 0.6rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tech-term:hover {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco-hueso);
+    border-color: var(--morado-oscuro);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(34, 14, 54, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: var(--blanco-hueso);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 480px;
+    position: relative;
+    border-top: 6px solid var(--morado-oscuro);
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--morado-oscuro);
+    cursor: pointer;
+}
+
+.modal-content h3 {
+    color: var(--morado-oscuro);
+    margin-bottom: 0.8rem;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Pie de página */
+.footer {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco-hueso);
+    text-align: center;
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
